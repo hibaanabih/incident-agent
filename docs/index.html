@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident Agent demo</title>
+  <meta name="description" content="Investigate a simulated production incident, and compare your answer with a simple rule-based program.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Orders are failing. Can you find out why?</h1>
+    <p>You are on call for a fictional online bookstore. Read the charts and the log, then choose the cause.</p>
+    <p class="status"><strong>Prototype.</strong> Incident Agent is an AI agent built for this job. It is not on this page yet, so you are up against a simple program with three rules. All data is simulated.</p>
+  </header>
+
+  <main>
+    <div class="picker" id="picker" role="group" aria-label="Choose an incident"></div>
+
+    <p class="alert" id="alert"></p>
+
+    <div class="workspace">
+      <section aria-labelledby="charts-title">
+        <h2 id="charts-title">The last hour</h2>
+        <div class="charts" id="charts" tabindex="0" role="group" aria-label="Four charts sharing one time axis. Use the left and right arrow keys to read values."></div>
+        <details>
+          <summary>Show the numbers as a table</summary>
+          <div class="table-scroll" id="table"></div>
+        </details>
+      </section>
+
+      <section aria-labelledby="log-title">
+        <div class="log-head">
+          <h2 id="log-title">Log</h2>
+          <label><input type="checkbox" id="showAll"> Show normal requests</label>
+        </div>
+        <ol class="log" id="log" tabindex="0" aria-label="Log lines"></ol>
+      </section>
+    </div>
+
+    <section class="decision" aria-labelledby="decision-title">
+      <h2 id="decision-title">What caused it?</h2>
+      <div class="choices" id="choices"></div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="score" aria-labelledby="score-title">
+      <h2 id="score-title">How good are the simple rules?</h2>
+      <p id="scoreText"></p>
+      <div id="scoreRows"></div>
+      <p>The AI agent has not been measured yet. To be useful, it has to beat this.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Hiba Nabih as a learning project, with Claude as a coding assistant. <a href="https://github.com/hibaanabih/incident-agent">See the code on GitHub</a></p>
+  </footer>
+
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
